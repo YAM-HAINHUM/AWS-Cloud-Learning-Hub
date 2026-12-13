@@ -1,0 +1,7 @@
+server 
+Route 53
+
+cname 
+value - public name dns 
+simple routing 
+ccreate record 

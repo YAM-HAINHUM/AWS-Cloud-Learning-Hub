@@ -1,0 +1,79 @@
+IP Subnetting Problem
+
+Problem 1: 10.255.255.255/8 → /12
+1. Borrow host bits  /8 → /12; borrowed 4 host bits.
+
+2. Change in CIDR  /8 → /12.
+
+3. Subnet mask (binary)
+11111111.11110000.00000000.00000000
+
+4. Decimal subnet mask  255.240.0.0
+
+5. Block size  256 − 240 = 16 (2nd octet changes).
+
+6. Change octet  2nd octet.
+
+7. Subnetting  First three /12 subnets of 10.0.0.0/8:
+		Subnet 1	Subnet 2	Subnet 3
+Network IP	10.0.0.0/12	10.16.0.0/12	10.32.0.0/12
+
+
+Broadcast IP	10.15.255.255	10.31.255.255	10.47.255.255
+Total subnets = 2⁴ = 16
+
+
+
+
+
+ 
+Problem 2: 10.0.0.0/24
+1. Borrow host bits  Already borrowed 16 bits relative to the default Class A prefix /8 to reach /24; no additional borrowing is required for the given /24.
+
+2. Change in CIDR  Current prefix is /24. If viewed from the Class A default /8: /8 → /24.
+
+3. Subnet mask (binary)
+11111111.11111111.11111111.00000000
+
+4. Decimal subnet mask  255.255.255.0
+
+5. Block size  256 − 255 = 1 (the 3rd octet changes when listing /24 networks).
+
+6. Change octet  3rd octet.
+
+7. Subnetting  This is already one /24 network. Examples of consecutive /24 networks are:
+		Subnet 1	Subnet 2	Subnet 3
+Network IP	10.0.0.0/24	10.0.1.0/24	10.0.2.0/24
+
+
+Broadcast IP	10.0.0.255	10.0.1.255	10.0.2.255
+Total /24 subnets within 10.0.0.0/8 = 2¹⁶ = 65,536
+
+
+
+
+
+ 
+ 
+Problem 3: 178.69.5.6/12 → /16
+1. Borrow host bits  /12 → /16; borrowed 4 host bits.
+
+2. Change in CIDR  /12 → /16.
+
+3. Subnet mask (binary)
+11111111.11111111.00000000.00000000
+
+4. Decimal subnet mask  255.255.0.0
+
+5. Block size  256 − 255 = 1 (3rd octet changes).
+
+6. Change octet  3rd octet.
+
+7. Subnetting  The parent /12 network is 178.64.0.0/12. First three /16 subnets within it:
+	Subnet 1	Subnet 2	Subnet 3
+Network IP	178.64.0.0/16	178.65.0.0/16	178.66.0.0/16
+Broadcast IP	178.64.255.255	178.65.255.255	178.66.255.255
+
+
+
+Total /16 subnets within the /12 parent = 2⁴ = 16
